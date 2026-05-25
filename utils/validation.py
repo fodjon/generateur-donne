@@ -9,7 +9,7 @@ def int_verif(text = "", text_error = "Incorrect value"):
     return value
 
 #return date calculable
-def calculate_date_verif(text = "", text_error = f"Incorrect format", date_format = "%d/%m/%Y"):
+def StrToCalculableDate(date, text = "", text_error = f"Incorrect format", date_format = "%d/%m/%Y"):
     while True:
         try:
             date = datetime.strptime(input(text), date_format)

@@ -12,6 +12,7 @@ class MiniFramework:
         print("[0] quitter")
     def executer(self):
         while True:
+            self.afficher_menu()
             choix = v.int_verif("Entrez votre choix : ")
             if choix in self.actions:
                 self.actions[choix]["fonction"]()

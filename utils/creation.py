@@ -1,6 +1,7 @@
 import random as r
 from utils import dates as d
 from utils import exception
+from utils import validation as v
 def create_people(i, prenom, nom, ville, mail):
     prenom = r.choice(prenom)
     nom = r.choice(nom)
@@ -23,6 +24,7 @@ def creer_transaction(personnes, date_d, categorie):
     else:
         raise exception.SoldeInsuffisantError
     categorie_transaction = r.choice(categorie)
+    date_d = v.StrToCalculableDate(date_d)
     date_transaction = d.generer_date_transaction(date_d)
     transaction={"categorie_transation" : categorie_transaction,"montant":montant_transaction, "date_transaction":date_transaction}
     personne["transaction"].append(transaction)
