@@ -1,0 +1,2 @@
+class SoldeInsuffisantError(Exception):
+    pass

@@ -1,8 +1,9 @@
-
+from utils import exception
 from utils import creation as c
 from utils import validation as v
 from utils import writing as w
 from utils import framework
+
 prenom_liste = [
     "Lucas", "Emma", "Louis", "Jade", "Gabriel", "Louise", "Nathan", "Alice",
     "Arthur", "Lina", "Mathis", "Chloé", "Enzo", "Léa", "Hugo", "Mila",
@@ -23,12 +24,18 @@ mail_liste = [
     "zoho.com",
     "proton.me",
     "mail.com"]
-cateoprie = ["Alimentation", "Loisirs", "Transport", "Santé", "Logement", "Factures", "Shopping", "Cadeaux"]
+categorie = ["Alimentation", "Loisirs", "Transport", "Santé", "Logement", "Factures", "Shopping", "Cadeaux"]
 nb_personne = v.int_verif("Nombre de personnes : ")
 nb_transaction = v.int_verif("Nombre de transaction : ")
 personnes = [c.create_people(i, prenom_liste, nom_de_famille_liste, villes_liste, mail_liste) for i in range(1, nb_personne+1)]
 date_debut = v.calculate_date_verif("à partir de quand commence les transactions (dd/mm/yyyy) : " )
-transactions = [c.creer_transaction(personnes, date_debut, cateoprie) for i in range(1, nb_transaction+1)]
+transactions = []
+for t in range (1, nb_transaction+1):
+    try:
+        transactions.append(c.creer_transaction(personnes, date_debut, categorie))
+    except exception.SoldeInsuffisantError:
+        print("solde insufisant")
+        continue
 colonne_p = w.DictCsvFieldname(personnes)
 colonne_t = w.DictCsvFieldname(transactions)
 print(personnes)
